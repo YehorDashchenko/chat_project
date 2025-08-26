@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход в чат</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; max-width: 680px; margin: 40px auto; padding: 0 16px; }
+    form { display: grid; gap: 12px; margin-top: 16px; }
+    input, button, select { padding: 10px 12px; font-size: 16px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 20px; box-shadow: 0 5px 18px rgba(0,0,0,0.04); }
+    .muted { color: #666; }
+    .flash { color: #b00020; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Веб‑чат</h1>
+  <p class="muted">Введите имя. Если вас нет в базе — выберите «Регистрация»; иначе — «Вход».</p>
+  <div class="card">
+    <form method="post">
+      <label>Имя пользователя
+        <input required name="username" placeholder="например, katya">
+      </label>
+      <label>Пароль
+        <input required name="password" type="password">
+      </label>
+      <label>Режим
+        <select name="mode">
+          <option value="login">Вход</option>
+          <option value="register">Регистрация</option>
+        </select>
+      </label>
+      <button type="submit">Продолжить</button>
+    </form>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+  </div>
+</body>
+</html>
